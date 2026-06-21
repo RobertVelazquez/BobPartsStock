@@ -1,0 +1,474 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Manual de Usuario - BobPartsStock</title>
+    <style>
+        :root {
+            --primary: #2196F3;
+            --primary-dark: #1565C0;
+            --primary-light: #E3F2FD;
+            --success: #4CAF50;
+            --warning: #FF9800;
+            --danger: #F44336;
+            --dark: #212121;
+            --light: #F5F5F5;
+            --border: #E0E0E0;
+            --sidebar-width: 280px;
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+        }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background-color: var(--light);
+            color: var(--dark);
+            display: flex;
+            min-height: 100vh;
+        }
+
+        /* Sidebar Styling */
+        .sidebar {
+            width: var(--sidebar-width);
+            background: linear-gradient(180deg, var(--primary-dark) 0%, #0d47a1 100%);
+            color: white;
+            position: fixed;
+            top: 0;
+            bottom: 0;
+            left: 0;
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 4px 0 10px rgba(0,0,0,0.1);
+        }
+
+        .sidebar-header {
+            text-align: center;
+            padding: 20px 0;
+            border-bottom: 1px solid rgba(255,255,255,0.1);
+            margin-bottom: 20px;
+        }
+
+        .sidebar-header .logo {
+            font-size: 3rem;
+            margin-bottom: 10px;
+        }
+
+        .sidebar-header h1 {
+            font-size: 1.5rem;
+            font-weight: bold;
+        }
+
+        .sidebar-header p {
+            font-size: 0.8rem;
+            opacity: 0.8;
+            margin-top: 5px;
+        }
+
+        .sidebar-menu {
+            list-style: none;
+            overflow-y: auto;
+            flex-grow: 1;
+        }
+
+        .sidebar-menu li {
+            margin-bottom: 8px;
+        }
+
+        .sidebar-menu a {
+            color: rgba(255,255,255,0.8);
+            text-decoration: none;
+            display: block;
+            padding: 10px 15px;
+            border-radius: 6px;
+            font-weight: 500;
+            transition: all 0.2s ease;
+        }
+
+        .sidebar-menu a:hover {
+            color: white;
+            background-color: rgba(255,255,255,0.15);
+            transform: translateX(5px);
+        }
+
+        /* Main Content Styling */
+        .content {
+            margin-left: var(--sidebar-width);
+            padding: 40px;
+            width: calc(100% - var(--sidebar-width));
+        }
+
+        .header-banner {
+            background: linear-gradient(135deg, var(--primary) 0%, var(--primary-dark) 100%);
+            color: white;
+            padding: 30px;
+            border-radius: 12px;
+            margin-bottom: 40px;
+            box-shadow: 0 4px 15px rgba(33, 150, 243, 0.2);
+        }
+
+        .header-banner h2 {
+            font-size: 2rem;
+            margin-bottom: 10px;
+        }
+
+        .header-banner p {
+            font-size: 1.1rem;
+            opacity: 0.9;
+        }
+
+        /* Section Cards */
+        .section-card {
+            background-color: white;
+            border-radius: 12px;
+            padding: 30px;
+            margin-bottom: 30px;
+            box-shadow: 0 4px 6px rgba(0,0,0,0.05);
+            border-left: 5px solid var(--primary);
+            scroll-margin-top: 40px; /* Offset for smooth scroll */
+        }
+
+        .section-card.warning-card {
+            border-left-color: var(--warning);
+        }
+
+        .section-card.success-card {
+            border-left-color: var(--success);
+        }
+
+        .section-card.danger-card {
+            border-left-color: var(--danger);
+        }
+
+        .section-card h3 {
+            font-size: 1.4rem;
+            color: var(--primary-dark);
+            margin-bottom: 20px;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+
+        .section-card p {
+            margin-bottom: 15px;
+            line-height: 1.6;
+        }
+
+        /* Lists & Tables */
+        ul, ol {
+            margin-left: 20px;
+            margin-bottom: 20px;
+        }
+
+        li {
+            margin-bottom: 8px;
+            line-height: 1.5;
+        }
+
+        .kbd-list kbd {
+            background-color: #eee;
+            border-radius: 3px;
+            border: 1px solid #b4b4b4;
+            box-shadow: 0 1px 1px rgba(0,0,0,0.2), 0 2px 0 0 rgba(255,255,255,0.7) inset;
+            color: #333;
+            display: inline-block;
+            font-size: .85em;
+            font-weight: 700;
+            line-height: 1;
+            padding: 2px 4px;
+            white-space: nowrap;
+        }
+
+        /* Visual Info Badges */
+        .badge {
+            display: inline-block;
+            padding: 4px 8px;
+            border-radius: 4px;
+            font-size: 0.8rem;
+            font-weight: bold;
+            color: white;
+            margin-right: 5px;
+        }
+
+        .badge-primary { background-color: var(--primary); }
+        .badge-success { background-color: var(--success); }
+        .badge-warning { background-color: var(--warning); }
+        .badge-danger { background-color: var(--danger); }
+
+        /* Code / Paths formatting */
+        code {
+            background-color: #e0f2f1;
+            color: #00796b;
+            padding: 2px 5px;
+            border-radius: 4px;
+            font-family: Consolas, Monaco, monospace;
+            font-size: 0.9rem;
+        }
+
+        .code-block {
+            background-color: #272822;
+            color: #f8f8f2;
+            padding: 15px;
+            border-radius: 6px;
+            font-family: Consolas, Monaco, monospace;
+            margin-bottom: 20px;
+            font-size: 0.9rem;
+            overflow-x: auto;
+        }
+
+        /* Troubleshooting Accordion */
+        .accordion-item {
+            border: 1px solid var(--border);
+            border-radius: 6px;
+            margin-bottom: 10px;
+            overflow: hidden;
+        }
+
+        .accordion-title {
+            background-color: var(--light);
+            padding: 15px;
+            font-weight: bold;
+            cursor: pointer;
+            user-select: none;
+            transition: background-color 0.2s;
+        }
+
+        .accordion-title:hover {
+            background-color: #e0e0e0;
+        }
+
+        .accordion-content {
+            padding: 15px;
+            background-color: white;
+            display: block;
+            border-top: 1px solid var(--border);
+        }
+
+        /* Footer */
+        footer {
+            margin-top: 50px;
+            padding-top: 20px;
+            border-top: 1px solid var(--border);
+            text-align: center;
+            font-size: 0.9rem;
+            color: #757575;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar Navigation -->
+    <div class="sidebar">
+        <div class="sidebar-header">
+            <div class="logo">⚙️</div>
+            <h1>BobPartsStock</h1>
+            <p>Manual de Usuario v1.0</p>
+        </div>
+        <ul class="sidebar-menu">
+            <li><a href="#introduccion">🚀 Introducción</a></li>
+            <li><a href="#seguridad">🔐 Acceso y Sesión</a></li>
+            <li><a href="#productos">📦 Gestión de Productos</a></li>
+            <li><a href="#clientes">👥 Gestión de Clientes</a></li>
+            <li><a href="#ventas">🛒 Registrar Ventas</a></li>
+            <li><a href="#almacen">🏭 Gestión de Almacén</a></li>
+            <li><a href="#reportes">📈 Reportes Estadísticos</a></li>
+            <li><a href="#auditoria">📋 Auditoría del Sistema</a></li>
+            <li><a href="#solucion">🛠️ Solución de Problemas</a></li>
+        </ul>
+    </div>
+
+    <!-- Main Content -->
+    <div class="content">
+        <div class="header-banner">
+            <h2>Manual de Operación del Sistema</h2>
+            <p>Bienvenido al manual interactivo de BobPartsStock. Aquí aprenderás a operar eficientemente cada módulo de la aplicación.</p>
+        </div>
+
+        <!-- Introduccion -->
+        <div class="section-card" id="introduccion">
+            <h3>🚀 Introducción</h3>
+            <p>BobPartsStock es un software de escritorio empresarial desarrollado en C# y Windows Forms que utiliza una base de datos local SQLite. Está diseñado para centralizar y agilizar el control de repuestos, gestión de clientes, emisión de facturas y auditoría de cambios.</p>
+            <p>El sistema se organiza mediante un menú superior estructurado según los roles asignados a los usuarios:</p>
+            <ul>
+                <li><span class="badge badge-primary">Administrador</span>: Acceso completo a configuración de la empresa, gestión de usuarios, auditoría, reportes de inventario y alertas de stock crítico.</li>
+                <li><span class="badge badge-success">Vendedor</span>: Acceso enfocado a registrar ventas, reimprimir facturas, consultar el inventario y gestionar clientes.</li>
+            </ul>
+        </div>
+
+        <!-- Acceso y Seguridad -->
+        <div class="section-card warning-card" id="seguridad">
+            <h3>🔐 Acceso y Sesión de Usuario</h3>
+            <p>La seguridad y asignación de responsabilidades depende de un inicio de sesión controlado.</p>
+            <ul>
+                <li><strong>Inicio de Sesión</strong>: Ingresa tu usuario y contraseña en el formulario de inicio de sesión. Si no posees una cuenta, solicita su creación al Administrador.</li>
+                <li><strong>Gestión de Usuarios (Solo Administrador)</strong>:
+                    <ul>
+                        <li>Navega a <code>Usuarios → Gestionar Usuarios</code>.</li>
+                        <li>Permite dar de alta a nuevos vendedores, editar sus roles ("Administrador" o "Vendedor") y eliminar cuentas de acceso.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Productos -->
+        <div class="section-card" id="productos">
+            <h3>📦 Gestión de Productos</h3>
+            <p>Permite registrar todos los repuestos y autopartes de tu tienda.</p>
+            <ul>
+                <li><strong>Ver Inventario Completo</strong>:
+                    Navega a <code>Productos → Ver Todos</code>. Muestra un listado ordenado. Selecciona una fila para habilitar los botones de **Editar** o **Eliminar**.
+                </li>
+                <li><strong>Agregar Nuevo Producto</strong>:
+                    Navega a <code>Productos → Agregar Nuevo</code> o usa el botón correspondiente.
+                    <ul>
+                        <li><strong>Nombre</strong>: Descripción comercial del repuesto (Requerido).</li>
+                        <li><strong>Código</strong>: Código de barra o identificador único (Requerido).</li>
+                        <li><strong>Precio Venta</strong>: Precio al público en Guaraníes (₲). Debe ser decimal y positivo.</li>
+                        <li><strong>Precio Costo</strong>: Costo de adquisición, útil para evaluar ganancias reales.</li>
+                        <li><strong>Cantidad</strong>: Existencias iniciales en depósito (Número entero).</li>
+                    </ul>
+                </li>
+                <li><strong>Buscar Repuestos</strong>:
+                    Navega a <code>Productos → Buscar</code>. Escribe un nombre o código exacto. Las búsquedas son insensibles a mayúsculas y minúsculas.
+                </li>
+            </ul>
+        </div>
+
+        <!-- Clientes -->
+        <div class="section-card success-card" id="clientes">
+            <h3>👥 Gestión de Clientes</h3>
+            <p>Registra las credenciales de tus clientes para asociarlos a las compras y emitir facturas legales.</p>
+            <ul>
+                <li><strong>Acceso</strong>: Ve a <code>Clientes → Gestionar Clientes</code>.</li>
+                <li><strong>Datos a registrar</strong>:
+                    <ul>
+                        <li><strong>Nombre</strong>: Razón social o nombre completo del cliente (Requerido).</li>
+                        <li><strong>No. Identidad</strong>: RUC o número de Cédula de Identidad (Requerido).</li>
+                        <li><strong>Teléfono y Dirección</strong>: Datos de contacto secundarios.</li>
+                    </ul>
+                </li>
+                <li><strong>Asociación en Ventas</strong>: Una vez registrado un cliente, aparecerá disponible para ser seleccionado al emitir facturas desde el módulo de ventas.</li>
+            </ul>
+        </div>
+
+        <!-- Ventas -->
+        <div class="section-card" id="ventas">
+            <h3>🛒 Registrar Ventas</h3>
+            <p>Módulo para facturar repuestos de forma rápida.</p>
+            <ol>
+                <li>Ve a <code>Ventas → Nueva Venta</code>.</li>
+                <li><strong>Seleccionar Cliente</strong>: Puedes dejarlo en "Público General" o seleccionar un cliente registrado para facturación nominal.</li>
+                <li><strong>Cargar Productos</strong>:
+                    <ul>
+                        <li>Busca los productos por su nombre o utiliza un **lector de código de barras** sobre el campo Código.</li>
+                        <li>Ajusta la **cantidad** a llevar y haz clic en <strong>Agregar</strong>.</li>
+                    </ul>
+                </li>
+                <li><strong>Emitir Comprobante</strong>:
+                    <ul>
+                        <li><strong>Factura Legal</strong>: Marca la casilla "Es Factura" para generar una factura con número correlativo configurado por timbrado.</li>
+                        <li><strong>Recibo Simple</strong>: Si la casilla no está marcada, se procesará una venta general sin timbrado.</li>
+                    </ul>
+                </li>
+                <li><strong>Procesar Pago</strong>: Haz clic en <strong>Ingresar</strong>, ingresa el dinero recibido y el sistema calculará el vuelto en Guaraníes.</li>
+                <li><strong>Historial</strong>: Consulta o reimprime comprobantes en <code>Ventas → Historial de Ventas</code>.</li>
+            </ol>
+        </div>
+
+        <!-- Almacen -->
+        <div class="section-card warning-card" id="almacen">
+            <h3>🏭 Gestión de Almacén y Stock Mínimo</h3>
+            <p>Permite asegurar que nunca te quedes sin piezas importantes.</p>
+            <ul>
+                <li><strong>Stock Total</strong>: Ve a <code>Almacén → Stock Total</code>. Muestra tarjetas con la cantidad total de unidades, el valor monetario del almacén y los tipos de productos registrados.</li>
+                <li><strong>Productos Bajo Stock Crítico</strong>:
+                    <ul>
+                        <li>Navega a <code>Almacén → Productos Bajo Stock</code>.</li>
+                        <li>El sistema muestra aquellos repuestos cuyas existencias son menores que el límite indicado.</li>
+                        <li><strong>Límite Persistente</strong>: Puedes ajustar el valor límite (ej: `20` unidades) y presionar el botón <strong>Actualizar</strong>. El sistema recordará permanentemente este número y lo usará cada vez que abras la aplicación.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Reportes -->
+        <div class="section-card success-card" id="reportes">
+            <h3>📈 Reportes y Exportación (Solo Administrador)</h3>
+            <p>Evalúa el rendimiento de tu negocio exportando información comercial.</p>
+            <ul>
+                <li><strong>Formatos Soportados</strong>:
+                    <ul>
+                        <li><span class="badge badge-success">Excel (.xlsx)</span>: Genera hojas de cálculo con colores profesionales de la empresa y ajuste automático de columnas.</li>
+                        <li><span class="badge badge-danger">PDF (.pdf)</span>: Genera documentos listos para impresión física con pie de página y numeración dinámica ("Página X de Y").</li>
+                    </ul>
+                </li>
+                <li><strong>Reportes Disponibles</strong>:
+                    <ul>
+                        <li><code>Reportes → Resumen de Inventario</code>: Muestra estadísticas generales de valor de inventario y desglose por categorías.</li>
+                        <li><code>Reportes → Por Categoría</code>: Filtra productos específicos de una categoría para exportar listados de stock.</li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+
+        <!-- Auditoria -->
+        <div class="section-card danger-card" id="auditoria">
+            <h3>📋 Registro de Auditoría (AuditLog)</h3>
+            <p>Para garantizar la seguridad de la información, el sistema registra de forma invisible cada modificación importante.</p>
+            <p><strong>¿Qué se registra?</strong></p>
+            <ul>
+                <li><strong>Productos</strong>: Cuándo se creó un producto, qué datos se editaron (Nombre, Código, Precio) o cuál fue eliminado.</li>
+                <li><strong>Clientes</strong>: Modificaciones en los datos de los clientes (RUC, teléfono, dirección).</li>
+                <li><strong>Usuarios</strong>: Altas y bajas de accesos de vendedores o cambios de contraseñas.</li>
+            </ul>
+            <p><strong>Datos Almacenados en la Auditoría:</strong></p>
+            <ul>
+                <li><strong>UsuarioId</strong>: Identificador único del administrador o vendedor que ejecutó la acción.</li>
+                <li><strong>Tabla</strong>: Módulo afectado (Productos, Clientes o Usuarios).</li>
+                <li><strong>Acción</strong>: Operación realizada (Crear, Editar, Eliminar).</li>
+                <li><strong>Fecha</strong>: Marca de tiempo exacta de la modificación.</li>
+                <li><strong>Detalle</strong>: Historial detallado antes y después de la operación (ej: nombre y código del repuesto eliminado).</li>
+            </ul>
+        </div>
+
+        <!-- Solucion de Problemas -->
+        <div class="section-card" id="solucion">
+            <h3>🛠️ Solución de Problemas y Atajos</h3>
+            <div class="accordion-item">
+                <div class="accordion-title">Atajos de Teclado del Menú Superior</div>
+                <div class="accordion-content">
+                    <ul class="kbd-list">
+                        <li><kbd>Alt</kbd> + <kbd>A</kbd> : Abre menú Archivo</li>
+                        <li><kbd>Alt</kbd> + <kbd>👥</kbd> : Abre menú Clientes</li>
+                        <li><kbd>Alt</kbd> + <kbd>🛒</kbd> : Abre menú Ventas</li>
+                        <li><kbd>Alt</kbd> + <kbd>📦</kbd> : Abre menú Productos</li>
+                        <li><kbd>Alt</kbd> + <kbd>Y</kbd> : Abre menú Ayuda</li>
+                    </ul>
+                </div>
+            </div>
+            <div class="accordion-item">
+                <div class="accordion-title">¿Cómo recuperar la contraseña de Administrador por defecto?</div>
+                <div class="accordion-content">
+                    Si perdiste la contraseña administradora, puedes ir al menú <code>Archivo → Restauración de Fábrica</code>. Esto reiniciará la base de datos a su estado original, borrando todos los registros y reestableciendo el acceso de prueba:
+                    <ul>
+                        <li><strong>Usuario</strong>: <code>admin</code></li>
+                        <li><strong>Contraseña</strong>: <code>admin</code></li>
+                    </ul>
+                    <em>Nota: Haz un backup previo en <code>Archivo → Hacer Backup</code> para no perder tus datos de ventas históricos.</em>
+                </div>
+            </div>
+        </div>
+
+        <footer>
+            <p>BobPartsStock - Sistema de Gestión de Inventarios y Repuestos Automotrices.</p>
+            <p>Copyright © 2026. Todos los derechos reservados.</p>
+        </footer>
+    </div>
+
+</body>
+</html>

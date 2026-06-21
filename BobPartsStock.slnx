@@ -1,0 +1,12 @@
+<Solution>
+  <Configurations>
+    <Platform Name="Any CPU" />
+    <Platform Name="x64" />
+  </Configurations>
+  <Project Path="BobPartsStock/BobPartspy.csproj" Id="9b867422-0c3e-4097-a911-c7ca550e353e">
+    <Platform Solution="*|x64" Project="x64" />
+  </Project>
+  <Project Path="BobPartsStockSetup.vdproj" Type="Installer">
+    <Build />
+  </Project>
+</Solution>
